@@ -72,74 +72,80 @@
   const carImage = new Image();
   carImage.src = 'https://example.com/car.png'; // Replace with your car image URL
 
-  let carX = canvas.width / 2 - 30; // Start in the center of the screen
-  let carY = canvas.height / 2 - 15;
-  let carSpeed = 5;
+  carImage.onload = function() {
+    let carX = canvas.width / 2 - 30; // Start in the center of the screen
+    let carY = canvas.height / 2 - 15;
+    let carSpeed = 5;
 
-  let isPauzed = false;
+    let isPauzed = false;
 
-  function drawCar() {
-    ctx.drawImage(carImage, carX, carY, 60, 30);
-  }
-
-  function updateGame() {
-    if (!isPauzed) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawCar();
+    function drawCar() {
+      ctx.drawImage(carImage, carX, carY, 60, 30);
     }
-  }
 
-  function moveCar(event) {
-    switch (event.key) {
-      case 'ArrowUp':
-        carY -= carSpeed;
-        break;
-      case 'ArrowDown':
-        carY += carSpeed;
-        break;
-      case 'ArrowLeft':
-        carX -= carSpeed;
-        break;
-      case 'ArrowRight':
-        carX += carSpeed;
-        break;
+    function updateGame() {
+      if (!isPauzed) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawCar();
+      }
     }
-  }
 
-  document.addEventListener('keydown', moveCar);
+    function moveCar(event) {
+      switch (event.key) {
+        case 'ArrowUp':
+          carY -= carSpeed;
+          break;
+        case 'ArrowDown':
+          carY += carSpeed;
+          break;
+        case 'ArrowLeft':
+          carX -= carSpeed;
+          break;
+        case 'ArrowRight':
+          carX += carSpeed;
+          break;
+      }
+    }
 
-  setInterval(updateGame, 1000 / 60);
+    document.addEventListener('keydown', moveCar);
 
-  // Pauze functionality
-  function togglePauze() {
-    isPauzed = !isPauzed;
-    const pauzeMenu = document.querySelector('.pauze-menu');
-    if (isPauzed) {
-      pauzeMenu.style.display = 'block';
-    } else {
+    setInterval(updateGame, 1000 / 60);
+
+    // Pauze functionality
+    function togglePauze() {
+      isPauzed = !isPauzed;
+      const pauzeMenu = document.querySelector('.pauze-menu');
+      if (isPauzed) {
+        pauzeMenu.style.display = 'block';
+      } else {
+        pauzeMenu.style.display = 'none';
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        togglePauze();
+      }
+    });
+
+    // Start and exit game functions
+    function startGame() {
+      alert('Spel begint...');
+      isPauzed = false;
+      const pauzeMenu = document.querySelector('.pauze-menu');
       pauzeMenu.style.display = 'none';
     }
-  }
 
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-      togglePauze();
+    function exitGame() {
+      if (confirm('Weet je zeker dat je wilt afsluiten?')) {
+        window.close();
+      }
     }
-  });
+  };
 
-  // Start and exit game functions
-  function startGame() {
-    alert('Spel begint...');
-    isPauzed = false;
-    const pauzeMenu = document.querySelector('.pauze-menu');
-    pauzeMenu.style.display = 'none';
-  }
-
-  function exitGame() {
-    if (confirm('Weet je zeker dat je wilt afsluiten?')) {
-      window.close();
-    }
-  }
+  carImage.onerror = function() {
+    alert('Kan de auto-afbeelding niet laden. Controleer de URL.');
+  };
 </script>
 
 </body>
