@@ -19,11 +19,14 @@
             color: white;
             padding: 10px;
         }
-        .nav a {
-            text-decoration: none;
+        .nav button {
+            background-color: transparent;
+            border: none;
             color: white;
             margin-right: 20px;
             font-size: 18px;
+            cursor: pointer;
+            outline: none;
         }
         .container {
             display: flex;
@@ -68,8 +71,8 @@
 </head>
 <body>
     <div class="header">
-        <a href="#" onclick="showSection('contact')">Contactgegevens</a>
-        <a href="#" onclick="showSection('games')">Games</a>
+        <button onclick="showSection('contact')">Contactgegevens</button>
+        <button onclick="showSection('games')">Games</button>
     </div>
 
     <div id="content" class="container">
@@ -86,7 +89,7 @@
             <label for="phone">Telefoonnummer:</label>
             <input type="tel" id="phone" name="phone">
 
-            <button type="submit" onclick="addContact()">Voeg toe</button>
+            <button onclick="addContact()">Voeg toe</button>
         </div>
 
         <!-- Game Section -->
