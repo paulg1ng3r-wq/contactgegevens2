@@ -13,6 +13,7 @@
     align-items: center;
     height: 100vh;
     background-color: #000;
+    overflow: hidden;
   }
   
   .pauze-menu {
@@ -24,27 +25,36 @@
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
     text-align: center;
+    transform: scale(0.9); /* Smaller size to make it look more like a game menu */
+    transition: transform 0.3s ease-in-out;
   }
   
   .pauze-menu h2 {
     color: #fff;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    font-size: 24px;
+    letter-spacing: 2px;
   }
   
   .pauze-menu button {
     background-color: #ffcc00;
     border: none;
-    padding: 10px 20px;
-    font-size: 16px;
+    padding: 15px 30px;
+    font-size: 18px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s;
-    margin: 5px;
-    border-radius: 5px;
+    margin: 10px 0;
+    border-radius: 8px;
+    outline: none;
   }
   
   .pauze-menu button:hover {
     background-color: #ff9900;
     transform: scale(1.05);
+  }
+  
+  .pauze-menu button:first-child {
+    margin-bottom: 20px;
   }
 </style>
 </head>
