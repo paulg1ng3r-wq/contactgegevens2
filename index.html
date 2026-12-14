@@ -11,7 +11,21 @@
             margin: 0;
             padding: 20px;
         }
-        .container {
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: white;
+            padding: 10px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: white;
+            margin-right: 20px;
+            font-size: 18px;
+        }
+        .content {
             max-width: 600px;
             margin: auto;
             background-color: white;
@@ -53,10 +67,16 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Contactgegevens App</h1>
-        
-        <form id="contactForm">
+    <div class="header">
+        <a href="#" onclick="showSection('contactForm')">Contactgegevens</a>
+        <a href="#" onclick="showSection('gameMenu')">Game Menu</a>
+    </div>
+
+    <div id="content" class="content">
+        <!-- Contactformulier -->
+        <form id="contactForm" style="display: block;">
+            <h1>Contactgegevens App</h1>
+            
             <label for="name">Naam:</label>
             <input type="text" id="name" name="name" required>
 
@@ -69,11 +89,24 @@
             <button type="submit">Voeg toe</button>
         </form>
 
-        <h2>Uw contactgegevens:</h2>
-        <ul id="contactList"></ul>
+        <!-- Game Menu -->
+        <div id="gameMenu" style="display: none;">
+            <h1>Game Menu</h1>
+            <p>Hier komt de content voor het Game Menu.</p>
+        </div>
     </div>
 
     <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('form, #gameMenu');
+            sections.forEach(section => section.style.display = 'none');
+
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+        }
+
         document.getElementById('contactForm').addEventListener('submit', function(event) {
             event.preventDefault();
             const name = document.getElementById('name').value;
