@@ -3,39 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pauze Menu</title>
+<title>Open World Car Game</title>
 <style>
   body {
     margin: 0;
     padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #000;
     overflow: hidden;
+    background-color: #96c2ff; /* Water color as a placeholder for open world */
   }
-  
+  canvas {
+    display: block;
+  }
   .pauze-menu {
-    position: relative;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 400px;
     padding: 20px;
-    background-image: url('https://example.com/pauze-background.jpg'); /* Vervang met je eigen beeld */
+    background-image: url('https://example.com/pauze-background.jpg'); /* Replace with your pauze menu image URL */
     background-size: cover;
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
     text-align: center;
-    transform: scale(0.9); /* Smaller size to make it look more like a game menu */
-    transition: transform 0.3s ease-in-out;
+    display: none;
+    z-index: 1000;
   }
-  
   .pauze-menu h2 {
     color: #fff;
     margin-bottom: 15px;
     font-size: 24px;
     letter-spacing: 2px;
   }
-  
   .pauze-menu button {
     background-color: #ffcc00;
     border: none;
@@ -47,19 +46,15 @@
     border-radius: 8px;
     outline: none;
   }
-  
   .pauze-menu button:hover {
     background-color: #ff9900;
     transform: scale(1.05);
-  }
-  
-  .pauze-menu button:first-child {
-    margin-bottom: 20px;
   }
 </style>
 </head>
 <body>
 
+<canvas id="gameCanvas"></canvas>
 <div class="pauze-menu">
   <h2>Pauze</h2>
   <button onclick="startGame()">Start</button>
@@ -67,11 +62,79 @@
 </div>
 
 <script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // Car image
+  const carImage = new Image();
+  carImage.src = 'https://example.com/car.png'; // Replace with your car image URL
+
+  let carX = canvas.width / 2 - 30; // Start in the center of the screen
+  let carY = canvas.height / 2 - 15;
+  let carSpeed = 5;
+
+  let isPauzed = false;
+
+  function drawCar() {
+    ctx.drawImage(carImage, carX, carY, 60, 30);
+  }
+
+  function updateGame() {
+    if (!isPauzed) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCar();
+    }
+  }
+
+  function moveCar(event) {
+    switch (event.key) {
+      case 'ArrowUp':
+        carY -= carSpeed;
+        break;
+      case 'ArrowDown':
+        carY += carSpeed;
+        break;
+      case 'ArrowLeft':
+        carX -= carSpeed;
+        break;
+      case 'ArrowRight':
+        carX += carSpeed;
+        break;
+    }
+  }
+
+  document.addEventListener('keydown', moveCar);
+
+  setInterval(updateGame, 1000 / 60);
+
+  // Pauze functionality
+  function togglePauze() {
+    isPauzed = !isPauzed;
+    const pauzeMenu = document.querySelector('.pauze-menu');
+    if (isPauzed) {
+      pauzeMenu.style.display = 'block';
+    } else {
+      pauzeMenu.style.display = 'none';
+    }
+  }
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      togglePauze();
+    }
+  });
+
+  // Start and exit game functions
   function startGame() {
     alert('Spel begint...');
-    // Voeg hier jouw game logica toe
+    isPauzed = false;
+    const pauzeMenu = document.querySelector('.pauze-menu');
+    pauzeMenu.style.display = 'none';
   }
-  
+
   function exitGame() {
     if (confirm('Weet je zeker dat je wilt afsluiten?')) {
       window.close();
