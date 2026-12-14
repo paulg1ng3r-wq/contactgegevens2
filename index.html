@@ -104,7 +104,7 @@
             <!-- Auto Race Game (Demo) -->
             <div id="autoRaceGame" style="display: none;">
                 <h2>Open World Auto Race Game</h2>
-                <p>Hier komt de content voor het Open World Auto Race Game.</p>
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
             </div>
 
             <!-- Flappy Bird Game (Demo) -->
@@ -150,13 +150,34 @@
         }
 
         function startAutoRaceGame() {
-            document.getElementById('autoRaceGame').style.display = 'block';
-            document.getElementById('flappyBirdGame').style.display = 'none';
+            showSection('autoRaceGame');
+            drawGame();
         }
 
         function startFlappyBirdGame() {
-            document.getElementById('flappyBirdGame').style.display = 'block';
-            document.getElementById('autoRaceGame').style.display = 'none';
+            showSection('flappyBirdGame');
+            // Flappy Bird game logic here
+        }
+
+        function drawGame() {
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Clear the canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw a simple road
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.strokeStyle = 'green';
+            ctx.stroke();
+
+            // Draw the car
+            ctx.fillStyle = 'red';
+            ctx.fillRect(canvas.width / 2 - 10, canvas.height / 2 - 25, 20, 50);
+
+            requestAnimationFrame(drawGame);
         }
     </script>
 </body>
