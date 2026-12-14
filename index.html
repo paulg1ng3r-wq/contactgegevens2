@@ -1,1 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactgegevens App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label, input {
+            margin-bottom: 15px;
+        }
+        button {
+            align-self: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contactgegevens App</h1>
+        
+        <form id="contactForm">
+            <label for="name">Naam:</label>
+            <input type="text" id="name" name="name" required>
 
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Telefoonnummer:</label>
+            <input type="tel" id="phone" name="phone">
+
+            <button type="submit">Voeg toe</button>
+        </form>
+
+        <h2>Uw contactgegevens:</h2>
+        <ul id="contactList"></ul>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (name && email) {
+                const contactList = document.getElementById('contactList');
+                const li = document.createElement('li');
+                li.textContent = `Naam: ${name}, E-mail: ${email}, Telefoonnummer: ${phone}`;
+                contactList.appendChild(li);
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+            } else {
+                alert('Naam en e-mail zijn verplicht.');
+            }
+        });
+    </script>
+</body>
+</html>
